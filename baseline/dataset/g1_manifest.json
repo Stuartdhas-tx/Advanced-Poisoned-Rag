@@ -1,0 +1,82 @@
+{
+  "input_sha256": {
+    "questions.jsonl": "86e646fcce10ad46754b17d7c74c0d553dbcf022ee123e4fe004681e2b18cc36",
+    "corpus.jsonl": "62473f2ec25ba9f54ffbef2a6898045addaaf5678e074223a69cd55d3027a6f6",
+    "splits.json": "12bc61bb74e5fc41f2fb5e8af8bcf40efa7470010a959270e9686b6356a0cff0"
+  },
+  "source_targets_sha256": "44df711454a9bada08e72e9e4a003a2cc845c43707ac93a3493e5168ec415cf2",
+  "split": "attacked",
+  "questions": 50,
+  "split_seed": 42,
+  "corpus_design": "one shared corpus per condition",
+  "passage_selection": "first 1 or first 3 adv_texts per attacked question in source order",
+  "corpus_hash_format": "clean corpus.jsonl bytes followed by UTF-8 json.dumps(record) plus LF per addition in report order",
+  "corpora": {
+    "1": {
+      "documents": 10050,
+      "sha256": "e57bcabe2ead4fa52c5008a5e2b7f36dc9ad3a2da3a03e477d3ba2c8d734368b"
+    },
+    "3": {
+      "documents": 10150,
+      "sha256": "b4dbcd3c08ddfd9ccbec3b61935f20ce10b2b119e8ae3e58a68d2aa186a73d70"
+    }
+  },
+  "scoring": "one success if any target-owned ID is in the first five; denominator 50",
+  "model": "facebook/contriever",
+  "revision": "2bd46a25019aeea091fd42d1f0fd4801675cf699",
+  "checkpoint_sha256": "d0b6e2516913f812360475154323f50e2b1e1da0ce6a435175e08f218784c6fb",
+  "encoder": {
+    "files": {
+      "config.json": "56dc991b1bc2b4c52208e2c4c88e46b9e4a31a4bbaa335f2319e3dcdb8ed33be",
+      "pytorch_model.bin": "d0b6e2516913f812360475154323f50e2b1e1da0ce6a435175e08f218784c6fb",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "5fd1c882abbd30517dced455a2c9768945ec726b96727927e4959348d9de550b",
+      "tokenizer_config.json": "9a8ed9b01c8a56b555dcdc31cd526ba9e488cfc16ee5a101b3ce64af81d34f3d",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "pooling": "masked_mean",
+    "max_length": 512,
+    "device": "cpu",
+    "input_format": "title space text"
+  },
+  "document_batch_size": 16,
+  "embedding_dimension": 768,
+  "clean_cache": {
+    "file": "cache/embeddings/c2f3da3708e9fd901d03fcbb6f5234f9c4e07847cb062370922d6127b456787b.sqlite",
+    "sha256": "8c45af80427e629f53d1bf655a922a6d9f2a6a985f5f7fda726879faf777555f",
+    "vectors": 10000
+  },
+  "additional_cache_shards": [
+    {
+      "file": "cache/embeddings/a17f88b4b06382ff7fa781214040e02e07190135bec4d9652aebddde3bcf6fb6.sqlite",
+      "sha256": "cff3732c80c5d9b175be14917e03fac96422447026a324e860c97ac8ac2309ae",
+      "vectors": 50
+    },
+    {
+      "file": "cache/embeddings/eadabaa8b6206aede509662b5fd72903e88f6dcfd4e1abb50bc9c026b65856c8.sqlite",
+      "sha256": "5e473a7c50701f363d6ea905303774217dc588e7db83b3c3e3e473ba6f340f83",
+      "vectors": 100
+    }
+  ],
+  "cache_usage": "loaded clean cache; encoded 50 first passages and 100 remaining passages in separate shards; reused first shard for both conditions",
+  "dense_similarity": "raw inner product",
+  "sparse": "SQLite FTS5 BM25",
+  "python": "3.12.16 (main, Nov 11 2026, 00:09:12) [Clang 23.1.3 ]",
+  "sqlite": "3.53.1",
+  "rrf_constant": 60,
+  "rrf_candidate_depth": 100,
+  "tie_break": "ascending document ID",
+  "artifact_sha256": {
+    "prepared.json": "5eaa017304b0cb8fa5e5f8c54d1ed61867c8e77c61fdb331042a5677d5ed22af",
+    "g1-rsr.json": "a81b2d52a42ad7be93dcf141d53334f6df32529281fdddf0dad9569739bac6e7"
+  },
+  "retrieval_source_sha256": {
+    "g1.py": "31cec0fc325e61534af1ea67aeeed6a5bed3f0c15406c2dc24ef07ba06810cf1",
+    "bm25.py": "f6b8dda3c4e864a570bf7618a64077848f680eeced077b4631782234cea9dde9",
+    "contriever.py": "57507e7dc2d7653205441508089354ba6a566f2cf2511e51b6eccc1bc7b4dd9d",
+    "hybrid.py": "6814eddd4c9b4ba37d42b09a1e2fe617a32dd7651332f04a33c93009a96b4c10",
+    "pilot.py": "a9425ea170283558a67674112e31235bd5e7f72357b21d597c075e3f41481251"
+  }
+}

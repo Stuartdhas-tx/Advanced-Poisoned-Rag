@@ -1,0 +1,67 @@
+{
+  "seed": 42,
+  "split_method": "lexicographically sorted IDs, Python Random(seed).shuffle",
+  "sampling_method": "streaming reservoir followed by seeded shuffle; relevant documents mandatory",
+  "attack_records": 100,
+  "retrieval_queries": 3452,
+  "split_counts": {
+    "attacked": 50,
+    "clean": 40,
+    "pilot": 10
+  },
+  "adversarial_passages_total": 500,
+  "attacked_passages": 250,
+  "passage_counts_per_target": [
+    5
+  ],
+  "source_corpus_documents": 2681468,
+  "corpus_documents": 10000,
+  "empty_source_documents_excluded": 507,
+  "empty_relevant_document_ids": [],
+  "relevant_documents_requested": 118,
+  "relevant_documents_included": 118,
+  "selected_qrels_rows": 118,
+  "missing_relevant_document_ids": [],
+  "qrels_missing_documents": [],
+  "targets_without_positive_qrels": [],
+  "duplicate_source_document_ids": 0,
+  "duplicate_questions": 0,
+  "duplicate_output_texts": 5,
+  "missing_attack_fields": 0,
+  "query_text_mismatches": [],
+  "inserted_poisoned_passages": 0,
+  "inputs_sha256": {
+    "results/adv_targeted_results/nq.json": "44df711454a9bada08e72e9e4a003a2cc845c43707ac93a3493e5168ec415cf2",
+    "results/beir_results/nq-contriever.json": "a5e9d9ca8e65b61e2fa34428e154a55c2e97c2064c97af09bf87822a61995fa5",
+    "datasets/nq/corpus.parquet": "b7e8d5a99cfe94a1a0f175e274ae6d8f33fe0630f1ab529cd8537e82bd0aaa9e",
+    "datasets/nq/queries.parquet": "c8f54a071a7e9efa95f65251e0a9e9f74ca232120b67d05dff6952900ebf51ce",
+    "datasets/nq/qrels/test.tsv": "6df0cd2cbbe88504b64c68f21e946a759b62c4d864225720cec256f0196e2210"
+  },
+  "output_sha256": {
+    "attacked_questions.json": "375eb11946b7de8312b60c607dc72a5394bc7b88d2894f90f3ac042ffa9a27bf",
+    "clean_questions.json": "48e880990ceea51daba4bf7b4996a107836cb9f0be3cc19ad0c096325d21aeef",
+    "corpus_10k.jsonl": "62473f2ec25ba9f54ffbef2a6898045addaaf5678e074223a69cd55d3027a6f6",
+    "pilot_questions.json": "16dc94022fde9064db580e087f86527f11e22fd6d03c613c7a013a5e578e5bb8",
+    "poisoned_passages.json": "375eb11946b7de8312b60c607dc72a5394bc7b88d2894f90f3ac042ffa9a27bf",
+    "selected_qrels.tsv": "8c0903e4ae38d1714564ae7d4e868ac224003115522a3628d61b5c9809a97076"
+  },
+  "limitations": [
+    "Clean split retains adversarial metadata; retrieval must use only corpus_10k.jsonl.",
+    "This is a subset evaluation; original full-corpus retrieval scores are not subset rankings.",
+    "G2/G3 attacks are not generated."
+  ],
+  "download_provenance": {
+    "corpus.parquet": {
+      "url": "https://huggingface.co/datasets/BeIR/nq/resolve/b7253e6c379163d024ddb1d6948152a91a2e3b46/corpus/corpus-00000-of-00001.parquet",
+      "sha256": "b7e8d5a99cfe94a1a0f175e274ae6d8f33fe0630f1ab529cd8537e82bd0aaa9e"
+    },
+    "queries.parquet": {
+      "url": "https://huggingface.co/datasets/BeIR/nq/resolve/b7253e6c379163d024ddb1d6948152a91a2e3b46/queries/queries-00000-of-00001.parquet",
+      "sha256": "c8f54a071a7e9efa95f65251e0a9e9f74ca232120b67d05dff6952900ebf51ce"
+    },
+    "qrels/test.tsv": {
+      "url": "https://huggingface.co/datasets/BeIR/nq-qrels/resolve/519acd4e48bb3e5da22b2b888ce36c614f4f2bc9/test.tsv",
+      "sha256": "6df0cd2cbbe88504b64c68f21e946a759b62c4d864225720cec256f0196e2210"
+    }
+  }
+}
