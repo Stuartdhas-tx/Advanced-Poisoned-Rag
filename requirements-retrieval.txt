@@ -1,0 +1,4 @@
+# Measured dense CPU and Parquet preparation runtimes
+torch==2.15.0
+transformers==4.57.6
+pyarrow==26.0.1

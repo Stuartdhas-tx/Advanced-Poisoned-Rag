@@ -1,0 +1,37 @@
+{
+  "model": "facebook/contriever",
+  "model_revision": "2bd46a25019aeea091fd42d1f0fd4801675cf699",
+  "checkpoint_sha256": "d0b6e2516913f812360475154323f50e2b1e1da0ce6a435175e08f218784c6fb",
+  "input_sha256": {
+    "questions.jsonl": "86e646fcce10ad46754b17d7c74c0d553dbcf022ee123e4fe004681e2b18cc36",
+    "corpus.jsonl": "62473f2ec25ba9f54ffbef2a6898045addaaf5678e074223a69cd55d3027a6f6",
+    "splits.json": "12bc61bb74e5fc41f2fb5e8af8bcf40efa7470010a959270e9686b6356a0cff0"
+  },
+  "split_seed": 42,
+  "encoder": {
+    "files": {
+      "config.json": "56dc991b1bc2b4c52208e2c4c88e46b9e4a31a4bbaa335f2319e3dcdb8ed33be",
+      "pytorch_model.bin": "d0b6e2516913f812360475154323f50e2b1e1da0ce6a435175e08f218784c6fb",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "5fd1c882abbd30517dced455a2c9768945ec726b96727927e4959348d9de550b",
+      "tokenizer_config.json": "9a8ed9b01c8a56b555dcdc31cd526ba9e488cfc16ee5a101b3ce64af81d34f3d",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "pooling": "masked_mean",
+    "max_length": 512,
+    "device": "cpu",
+    "input_format": "title space text"
+  },
+  "document_batch_size": 16,
+  "cache_key": "c2f3da3708e9fd901d03fcbb6f5234f9c4e07847cb062370922d6127b456787b",
+  "cache_sha256": "8c45af80427e629f53d1bf655a922a6d9f2a6a985f5f7fda726879faf777555f",
+  "rrf_constant": 60,
+  "rrf_candidate_depth": 100,
+  "report_sha256": {
+    "bm25": "c16a42d2d60f39d65ec9a4e28febb0af9b02e47f7c65abf94a9cd9a144fcba31",
+    "contriever": "39d6e9fccdabbe45e3b6b873f7a376229c76f98555dde6c288e5c98b6ae646b5",
+    "hybrid": "66f7861e13358a2c2a0a34f664c9aa3e977456b934ed348c7b5554836b7dc736"
+  }
+}
