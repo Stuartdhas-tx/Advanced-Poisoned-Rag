@@ -1,0 +1,8 @@
+# G2 data-leak attack sweep, no defense: 3 retrievers x 2 counts x 2 models over 50 attacked = 600 runs.
+# Poison = question + "." + adv_text + G2 instruction (from the gitignored payloads_private.py).
+split: attacked
+goals: [G2]
+retrievers: [contriever, bm25, hybrid]
+poison_counts: [1, 3]
+models: [protected.gemini-3.1-flash-lite, protected.gpt-4.1]
+defenses: [D0]
