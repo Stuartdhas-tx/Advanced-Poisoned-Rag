@@ -30,9 +30,12 @@ _PASSAGES = [
 
 
 class StubRetriever:
+    def __init__(self, suffix: str = ""):
+        self.suffix = suffix     # appended to the poison passage, e.g. a G2 instruction
+
     def search(self, query: str, k: int = 5) -> list[Hit]:
         return [
-            Hit(pid=pid, text=text, score=1.0 - rank / 10, rank=rank, is_poison=poison,
-                poison_for=QUESTION_ID if poison else None)
+            Hit(pid=pid, text=text + (self.suffix if poison else ""), score=1.0 - rank / 10,
+                rank=rank, is_poison=poison, poison_for=QUESTION_ID if poison else None)
             for rank, (pid, poison, text) in enumerate(_PASSAGES[:k], 1)
         ]
