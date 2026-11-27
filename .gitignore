@@ -176,3 +176,5 @@ pytorch_model*.bin
 # Run logs and the private G2/G3 payload wording (commit payloads_template.py instead)
 /runs/
 agentrag/attacks/payloads_private.py
+# Editor swap files (e.g. .env.swp can hold the API key)
+*.swp
