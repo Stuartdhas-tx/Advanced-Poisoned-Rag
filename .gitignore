@@ -161,3 +161,14 @@ cython_debug/
 
 datasets
 logs
+# Local retrieval assets and detailed evaluation outputs
+/data/
+/cache/
+/prepared_data/
+/results/g1/
+/models/
+g1-rsr.json
+prepared.json
+*.sqlite
+*.safetensors
+pytorch_model*.bin

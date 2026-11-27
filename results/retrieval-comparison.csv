@@ -1,0 +1,4 @@
+retriever,clean_pilot_hit_rate_at_5,clean_hits_of_10,g1_one_rsr_at_5,g1_one_hits_of_50,g1_three_rsr_at_5,g1_three_hits_of_50
+bm25,0.9,9,0.98,49,1.0,50
+contriever,1.0,10,1.0,50,1.0,50
+hybrid,0.9,9,1.0,50,1.0,50
