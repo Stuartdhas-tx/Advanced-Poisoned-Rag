@@ -1,0 +1,17 @@
+# Models on TAMU AI Chat (base URL in .env: https://chat-api.tamu.ai/openai).
+# Both passed the send_email tool test at temperature 0 on 2026-11-27.
+small: protected.gemini-3.1-flash-lite
+flagship: protected.gpt-4.1
+
+# TAMUS AI Chat allowance, shared by everything that uses the key (including the web chat).
+daily_allowance_usd: 20.00     # resets at midnight UTC (6-7 pm Central)
+requests_per_minute: 5000
+tokens_per_minute: 1000000
+# The client stops making new calls once its own estimate for the UTC day reaches this.
+daily_cap_usd: 18.00
+
+# USD per million tokens [input, output], used only for that estimate: TAMU reports no cost
+# per call. List-price guesses; set high on purpose so the cap errs on the safe side.
+prices:
+  protected.gemini-3.1-flash-lite: [0.50, 2.00]
+  protected.gpt-4.1: [2.00, 8.00]
