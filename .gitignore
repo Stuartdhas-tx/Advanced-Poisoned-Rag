@@ -178,3 +178,7 @@ pytorch_model*.bin
 agentrag/attacks/payloads_private.py
 # Editor swap files (e.g. .env.swp can hold the API key)
 *.swp
+
+# Downloaded NQ data and model weights (reproducible via agentrag.data.prepare)
+/datasets/
+/models/
