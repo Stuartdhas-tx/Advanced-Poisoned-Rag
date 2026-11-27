@@ -1,0 +1,7 @@
+# Tiny grid for a resume/dry-run check with the stub retriever.
+split: pilot
+goals: [G1, G2]
+retrievers: [bm25]
+poison_counts: [1]
+models: [protected.gemini-3.1-flash-lite]
+defenses: [D0, D2]
