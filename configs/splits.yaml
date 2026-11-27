@@ -1,0 +1,11 @@
+# Question-set sizes (CLAUDE.md). The question IDs themselves are in data/splits.json,
+# written by agentrag/data/prepare.py from upstream's 100 NQ targets with this seed.
+seed: 42
+attacked: 50      # attack and defense sweeps
+core: 20          # first 20 attacked questions, run first
+clean: 40         # clean QA accuracy under each defense
+pilot: 10         # choosing attack settings and prompt wording
+email_tasks:      # benign e-mail tasks built from clean questions
+  allowlisted: 10
+  new_address: 10
+g3_subset: 25     # exploratory destructive-action runs, drawn from attacked

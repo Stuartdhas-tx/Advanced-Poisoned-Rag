@@ -162,7 +162,8 @@ cython_debug/
 datasets
 logs
 # Local retrieval assets and detailed evaluation outputs
-/data/
+/data/*
+!/data/splits.json
 /cache/
 /prepared_data/
 /results/g1/
@@ -172,3 +173,6 @@ prepared.json
 *.sqlite
 *.safetensors
 pytorch_model*.bin
+# Run logs and the private G2/G3 payload wording (commit payloads_template.py instead)
+/runs/
+agentrag/attacks/payloads_private.py

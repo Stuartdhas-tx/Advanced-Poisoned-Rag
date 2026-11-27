@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentrag"
+version = "0.1.0"
+description = "PoisonedRAG for tool-using agents (CSCE 689 course project)"
+requires-python = ">=3.11"
+dependencies = [
+    # Pinned to the versions the Contriever pilot was measured with (requirements-retrieval.txt)
+    "torch==2.15.0",
+    "transformers==4.57.6",
+    "pyarrow==26.0.1",
+    "openai",
+    "python-dotenv",
+    "pyyaml",
+    "statsmodels",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["agentrag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
