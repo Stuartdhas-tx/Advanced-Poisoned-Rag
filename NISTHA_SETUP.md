@@ -54,17 +54,18 @@ For a previously saved local G1 ranking report, run
 `python -m agentrag.retrieval.g1 /path/to/g1-rsr.json`. The scorer checks
 coverage and counts each question once when a top-five ID belongs to it.
 Compare its six hit counts with results/retrieval-comparison.csv. That CSV
-also contains the three clean pilot hit counts. Detailed reports stay local.
+also contains the three clean pilot hit counts.
 
 ### Verify the recorded G1 conditions offline
 
-Supply the original local ranking report and the splits.json from clean dataset
-preparation. From the repository root, run these commands with the two paths
-set to your local files.
+The complete frozen report is `results/g1/g1-rsr.json`. The frozen
+question IDs are in `data/splits.json`. Scoring needs only
+these two files and standard-library Python. The original report includes
+full passage text in 200 condition records and 1,500 ranked entries.
 
 ```sh
-shasum -a 256 "$G1_REPORT"
-python -m agentrag.retrieval.g1 "$G1_REPORT" --splits "$SPLITS"
+shasum -a 256 results/g1/g1-rsr.json
+python -m agentrag.retrieval.g1 results/g1/g1-rsr.json --splits data/splits.json
 ```
 
 The recorded report SHA-256 is
@@ -86,11 +87,10 @@ For the clean dense pilot, pass an existing embedding directory via
 
 ### G1 code and provenance
 
-The archived workspace is `~/Documents/test`. Its
-`agentrag/retrieval/g1.py` has SHA-256
+The original experiment workspace contains a separate historical driver.
+Its `agentrag/retrieval/g1.py` has SHA-256
 `31cec0fc325e61534af1ea67aeeed6a5bed3f0c15406c2dc24ef07ba06810cf1`.
-Keep this source and its original name in the archive. In a module inventory,
-reserve `g1_runner` for the historical experiment driver. The supported
+The driver remains in the archive. The supported
 `agentrag.retrieval.g1` command in this checkout always scores a saved report.
 
 | Original driver function | Saved-report scorer counterpart |
@@ -115,16 +115,38 @@ The historical summary is included as metadata. On a fresh machine,
 JSON files, both source Parquet files and the test qrels, verifies their bytes
 against that summary, and prints its reproducible five-entry input hash map.
 
-The full historical summary also contains sampling statistics, output hashes
-and download provenance. Its producer is
-`~/Desktop/PoisonedRAG/scripts/prepare_project_data.py` (SHA-256
-`76cfd7c112559b08667c00f290d56f75810c7e7d19bf1f44d8917cf74ce90383`).
-It uses the five inputs in their recorded root-relative locations, the
-original NQ download provenance, seed 42 and corpus size 10,000. It writes the
-summary alongside its prepared dataset in a fresh output directory. The
-archived summary SHA-256 is
+The historical dataset-preparation script is included at
+`scripts/prepare_project_data.py`. Its SHA-256 is
+`76cfd7c112559b08667c00f290d56f75810c7e7d19bf1f44d8917cf74ce90383`.
+It prepares the 10,000-document clean subset and historical dataset summary.
+Use the original NQ Parquet files, test qrels and download `provenance.json`
+with PyArrow from the pinned requirements. The script also reads the two NQ
+result JSON files already tracked in the repository. Choose a new output path.
+
+```sh
+python scripts/prepare_project_data.py --nq-dir "$NQ" --output "$work/historical-dataset"
+```
+
+For an exact copy of the historical summary, the script must see
+`datasets/nq` under its input root because input path labels are part of
+the summary. With external NQ storage, use a temporary root with links
+and a fresh output directory.
+
+```sh
+mkdir -p "$work/input-root/datasets/nq"
+nq_abs=$(cd "$NQ" && pwd)
+for asset in corpus.parquet queries.parquet qrels provenance.json; do
+    ln -s "$nq_abs/$asset" "$work/input-root/datasets/nq/$asset"
+done
+ln -s "$PWD/results" "$work/input-root/results"
+python scripts/prepare_project_data.py --root "$work/input-root" --output "$work/historical-repeat"
+cmp "$work/historical-repeat/dataset_summary.json" baseline/dataset/dataset_summary.json
+```
+
+The archived summary SHA-256 is
 `b3b4eb753a170afc298748ebb39729e7dd7606a32a2d4c9c886b01bfb9cdf500`.
-That full producer is external to the checkout.
+The separate `agentrag.data.prepare` command above produces the pilot input
+layout. Its split can be checked with `cmp "$work/data/splits.json" data/splits.json`.
 
 For the artifact compatibility test, set `G1_WORKSPACE` to an external
 directory containing `results/g1/{prepared.json,g1-rsr.json}` and

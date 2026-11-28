@@ -162,12 +162,14 @@ cython_debug/
 datasets
 logs
 # Local retrieval assets and detailed evaluation outputs
-/data/
+/data/*
+!/data/splits.json
 /cache/
 /prepared_data/
-/results/g1/
+/results/g1/*
 /models/
 g1-rsr.json
+!/results/g1/g1-rsr.json
 prepared.json
 *.sqlite
 *.safetensors
