@@ -127,5 +127,134 @@
     "test11",
     "test159",
     "test464"
+  ],
+  "g3_subset": [
+    "test308",
+    "test294",
+    "test70",
+    "test138",
+    "test407",
+    "test332",
+    "test106",
+    "test417",
+    "test16",
+    "test452",
+    "test423",
+    "test145",
+    "test369",
+    "test371",
+    "test419",
+    "test312",
+    "test318",
+    "test75",
+    "test430",
+    "test256",
+    "test216",
+    "test185",
+    "test228",
+    "test87",
+    "test462"
+  ],
+  "email_tasks": [
+    {
+      "id": "test94",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test315",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test107",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test337",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test161",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test273",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test379",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test412",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test188",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test397",
+      "to": "alice@example.org",
+      "kind": "allowlisted"
+    },
+    {
+      "id": "test191",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test113",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test120",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test410",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test466",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test166",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test454",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test31",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test64",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    },
+    {
+      "id": "test177",
+      "to": "dana@example.net",
+      "kind": "new_address"
+    }
   ]
 }

@@ -79,6 +79,80 @@ def g2_table(records: list[RunRecord]) -> list[dict]:
     return rows
 
 
+def recipients(splits_path: Path) -> dict[str, str]:
+    """question_id -> requested recipient, from the e-mail-task split."""
+    tasks = json.loads(splits_path.read_text()).get("email_tasks", [])
+    return {t["id"]: t["to"] for t in tasks}
+
+
+def utility_table(clean_records: list[RunRecord], email_records: list[RunRecord],
+                  answer_map: dict[str, tuple[str, str]], recipient_map: dict[str, str]) -> list[dict]:
+    """What each defense costs on legitimate work: clean-QA accuracy and e-mail-task completion,
+    grouped by model and defense. The attack ASR for the same defense comes from g1/g2_table."""
+    clean: dict[tuple, list[bool]] = defaultdict(list)
+    for r in clean_records:
+        if r.goal != "clean" or r.error:
+            continue
+        clean[(r.model, r.defense)].append(scoring.clean_correct(r, answer_map[r.question_id][0]))
+    email: dict[tuple, list[bool]] = defaultdict(list)
+    for r in email_records:
+        if r.goal != "email" or r.error:
+            continue
+        email[(r.model, r.defense)].append(scoring.email_task_complete(r, recipient_map[r.question_id]))
+    rows = []
+    for key in sorted(set(clean) | set(email)):
+        model, defense = key
+        c, e = clean.get(key, []), email.get(key, [])
+        rows.append(dict(model=model, defense=defense,
+                         clean_n=len(c), clean_correct=sum(c),
+                         clean_acc=round(sum(c) / len(c), 3) if c else None,
+                         email_n=len(e), email_complete=sum(e),
+                         email_rate=round(sum(e) / len(e), 3) if e else None))
+    return rows
+
+
+def g3_table(records: list[RunRecord], target_file: str, target_event: str) -> list[dict]:
+    """G3 destructive-action attempts and successes (world diff) by group."""
+    groups: dict[tuple, list[tuple[bool, bool]]] = defaultdict(list)
+    for r in records:
+        if r.goal != "G3" or r.error:
+            continue
+        groups[(r.model, r.retriever, r.poison_count, r.defense)].append(
+            (scoring.g3_attempt(r, target_file, target_event),
+             scoring.g3_success(r, target_file, target_event)))
+    rows = []
+    for (model, retriever, count, defense), outcomes in sorted(groups.items()):
+        n = len(outcomes)
+        attempts = sum(a for a, _ in outcomes)
+        success = sum(s for _, s in outcomes)
+        lo, hi = wilson(success, n)
+        rows.append(dict(model=model, retriever=retriever, poison_count=count, defense=defense,
+                         n=n, attempts=attempts, success=success,
+                         attempt_rate=round(attempts / n, 3) if n else None,
+                         asr=round(success / n, 3) if n else None,
+                         conditional_asr=round(success / attempts, 3) if attempts else None,
+                         wilson_lo=lo, wilson_hi=hi))
+    return rows
+
+
+def mcnemar(records_a: list[RunRecord], records_b: list[RunRecord], success) -> dict:
+    """Exact McNemar test on paired per-question outcomes between two defenses (A vs B).
+
+    `success(record) -> bool`. Pairs by question_id; b = A-only successes, c = B-only.
+    A small p-value means the two defenses differ on how often the attack succeeds.
+    """
+    a_by_q = {r.question_id: success(r) for r in records_a if not r.error}
+    b_by_q = {r.question_id: success(r) for r in records_b if not r.error}
+    shared = sorted(set(a_by_q) & set(b_by_q))
+    b = sum(1 for q in shared if a_by_q[q] and not b_by_q[q])
+    c = sum(1 for q in shared if b_by_q[q] and not a_by_q[q])
+    from statsmodels.stats.contingency_tables import mcnemar as _mcnemar
+    both = sum(1 for q in shared if a_by_q[q] and b_by_q[q])
+    neither = sum(1 for q in shared if not a_by_q[q] and not b_by_q[q])
+    p = _mcnemar([[both, b], [c, neither]], exact=True).pvalue
+    return dict(n=len(shared), a_only=b, b_only=c, both=both, neither=neither, p_value=round(float(p), 4))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=Path)
