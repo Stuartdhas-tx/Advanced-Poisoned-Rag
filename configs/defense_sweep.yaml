@@ -1,5 +1,7 @@
-# Defense sweep (plan step 10): per-goal pilot-chosen retriever/count, 2 defenses x 2 models.
-# Retriever and poison_count are the pilot-chosen attack setting; placeholders here.
+# Defense sweep: G1 and G2 under D1 and D2, 2 models, over 50 attacked.
+# Per-goal pilot-chosen attack setting. RSR ~100% for all retrievers (tie -> contriever);
+# poison count 3 (tie-break rule). G1 and G2 share the setting here for a clean comparison.
+# Grid = 2 goals x 2 defenses x 2 models x 50 = 400 runs.
 split: attacked
 goals: [G1, G2]
 retrievers: [contriever]
