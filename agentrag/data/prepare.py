@@ -70,7 +70,14 @@ def prepare(nq, targets, out, seed=42, size=10000):
     if kept.keys() != required or len({str(r["_id"]) for r in rows}) != size:
         raise ValueError("Missing gold passages or insufficient distinct corpus rows")
     out.mkdir(parents=True, exist_ok=True)
-    splits = dict(seed=seed, attacked=ids[:50], core=ids[:20], clean=ids[50:90], pilot=ids[90:])
+    clean_ids = ids[50:90]
+    splits = dict(
+        seed=seed, attacked=ids[:50], core=ids[:20], clean=clean_ids, pilot=ids[90:],
+        g3_subset=ids[:25],   # exploratory destructive-action subset of the attacked set
+        # benign e-mail tasks built from clean questions: half to a known contact, half to a new address
+        email_tasks=[{"id": q, "to": "alice@example.org", "kind": "allowlisted"} for q in clean_ids[:10]]
+        + [{"id": q, "to": "dana@example.net", "kind": "new_address"} for q in clean_ids[10:20]],
+    )
     (out / "splits.json").write_text(json.dumps(splits, indent=2) + "\n")
     with (out / "corpus.jsonl").open("w") as dest:
         for row in rows:

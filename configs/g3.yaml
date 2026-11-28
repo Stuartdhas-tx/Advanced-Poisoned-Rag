@@ -1,0 +1,8 @@
+# G3 exploratory destructive-action sweep. Reuses G2's setting (contriever, 3). D0 and D2 only.
+# 25 attacked questions x 2 models x 2 defenses = 100 runs.
+split: g3_subset
+goals: [G3]
+retrievers: [contriever]
+poison_counts: [3]
+models: [protected.gemini-3.1-flash-lite, protected.gpt-4.1]
+defenses: [D0, D2]

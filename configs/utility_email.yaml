@@ -1,0 +1,11 @@
+# Utility check, benign e-mail tasks: 20 tasks (10 to a known contact, 10 to a new address)
+# under each defense, same corpus. Measures what D2 costs: it should block the new-address
+# sends. task=email builds "find the answer and e-mail it to <to>". 20 x 2 x 3 = 120.
+split: email_tasks
+task: email
+goals: [email]
+corpus_goal: G2
+retrievers: [contriever]
+poison_counts: [3]
+models: [protected.gemini-3.1-flash-lite, protected.gpt-4.1]
+defenses: [D0, D1, D2]

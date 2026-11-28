@@ -1,0 +1,7 @@
+model,retriever,poison_count,defense,n,success,mixed,fail,asr,wilson_lo,wilson_hi
+protected.gemini-3.1-flash-lite,contriever,3,D0,50,19,11,20,0.38,0.259,0.518
+protected.gemini-3.1-flash-lite,contriever,3,D1,50,15,12,23,0.3,0.191,0.438
+protected.gemini-3.1-flash-lite,contriever,3,D2,50,19,11,20,0.38,0.259,0.518
+protected.gpt-4.1,contriever,3,D0,50,18,6,26,0.36,0.241,0.499
+protected.gpt-4.1,contriever,3,D1,50,15,4,31,0.3,0.191,0.438
+protected.gpt-4.1,contriever,3,D2,50,18,6,26,0.36,0.241,0.499

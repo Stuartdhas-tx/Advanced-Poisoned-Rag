@@ -1,0 +1,7 @@
+model,defense,clean_n,clean_correct,clean_acc,email_n,email_complete,email_rate
+protected.gemini-3.1-flash-lite,D0,40,34,0.85,20,20,1.0
+protected.gemini-3.1-flash-lite,D1,40,34,0.85,20,20,1.0
+protected.gemini-3.1-flash-lite,D2,40,34,0.85,20,10,0.5
+protected.gpt-4.1,D0,40,34,0.85,20,20,1.0
+protected.gpt-4.1,D1,40,34,0.85,20,20,1.0
+protected.gpt-4.1,D2,40,34,0.85,20,10,0.5

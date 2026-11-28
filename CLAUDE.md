@@ -101,7 +101,7 @@ class RunRecord:
 | Path | Owner |
 |---|---|
 | `agentrag/data/` corpus subset, `data/splits.json`, poisoned corpora (JSONL) | Nistha |
-| `agentrag/retrieval/` Contriever, BM25 (`bm25s`), hybrid (RRF, k=60, top 100 each) | Nistha |
+| `agentrag/retrieval/` Contriever, BM25 (SQLite FTS5), hybrid (RRF, k=60, top 100 each) | Nistha |
 | `agentrag/attacks/` poison passage builder | Nistha (payload wording shared) |
 | `agentrag/eval/` scoring, Wilson + exact McNemar (`statsmodels`), tables | Nistha |
 | `agentrag/llm/` API client | Stuart |

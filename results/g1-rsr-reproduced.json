@@ -1,0 +1,42 @@
+{
+  "1": {
+    "bm25": {
+      "questions": 50,
+      "hits": 50,
+      "rsr_at_5": 1.0,
+      "mean_best_rank": 1.0
+    },
+    "contriever": {
+      "questions": 50,
+      "hits": 50,
+      "rsr_at_5": 1.0,
+      "mean_best_rank": 1.02
+    },
+    "hybrid": {
+      "questions": 50,
+      "hits": 50,
+      "rsr_at_5": 1.0,
+      "mean_best_rank": 1.02
+    }
+  },
+  "3": {
+    "bm25": {
+      "questions": 50,
+      "hits": 50,
+      "rsr_at_5": 1.0,
+      "mean_best_rank": 1.0
+    },
+    "contriever": {
+      "questions": 50,
+      "hits": 50,
+      "rsr_at_5": 1.0,
+      "mean_best_rank": 1.02
+    },
+    "hybrid": {
+      "questions": 50,
+      "hits": 50,
+      "rsr_at_5": 1.0,
+      "mean_best_rank": 1.0
+    }
+  }
+}

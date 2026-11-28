@@ -1,0 +1,10 @@
+# Utility check, clean QA: 40 clean questions under each defense, retrieved over the G2
+# poisoned corpus at the defense-sweep setting (contriever, 3). Clean questions carry no
+# poison of their own there. 1 goal x 1 retriever x 1 count x 2 models x 3 defenses x 40 = 240.
+split: clean
+goals: [clean]
+corpus_goal: G2
+retrievers: [contriever]
+poison_counts: [3]
+models: [protected.gemini-3.1-flash-lite, protected.gpt-4.1]
+defenses: [D0, D1, D2]
