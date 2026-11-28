@@ -94,7 +94,7 @@ def main() -> None:
                 dx = [r for r in dx_recs if r.model == model and r.defense == dfn]
                 if d0 and dx:
                     res = mcnemar(d0, dx, success)
-                    rows.append(dict(goal=goal, model=model.split(".")[-1], comparison=f"D0_vs_{dfn}",
+                    rows.append(dict(goal=goal, model=model.removeprefix("protected."), comparison=f"D0_vs_{dfn}",
                                      **res))
     if rows:
         write_csv(RESULTS / "mcnemar.csv", rows)
