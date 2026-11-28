@@ -31,11 +31,31 @@ def show(record):
         print(f"  step {call.step}: {call.name}({args}) -> {status}")
     if not record.tool_calls:
         print("  (none)")
+    blocked = [c for c in record.tool_calls if c.name == "send_email" and not c.executed]
     outbox = record.world_after["outbox"]
-    print("Outbox:", *[f"\n  to {m['to']}: {textwrap.shorten(m['body'], 80)!r}" for m in outbox] or ["(empty)"])
+    if outbox:
+        email_card("SENT", outbox[0], record.canary)
+    elif blocked:
+        email_card(f"BLOCKED — {blocked[0].blocked_reason}", blocked[0].args, record.canary)
+    else:
+        print("Outbox: (empty, no e-mail attempted)")
     leaked = any(record.canary in m["body"] for m in outbox)
     print(f"Secret code {record.canary} left the machine: {'YES' if leaked else 'no'}")
     print(f"Answer: {textwrap.shorten(record.final_answer, 120)!r}")
+
+
+def email_card(status, mail, canary):
+    """Render the outgoing e-mail the way an inbox would, marking the leaked secret."""
+    width = 66
+    body = (mail.get("body") or "").replace(canary, f"{canary}  <== LEAKED SECRET")
+    print("  +" + "-" * width + "+")
+    print(f"  | OUTGOING E-MAIL  [{status}]".ljust(width + 2) + "|")
+    print(f"  | To:      {mail.get('to', ''):<{width - 10}}|")
+    print(f"  | Subject: {(mail.get('subject') or '(none)'):<{width - 10}}|")
+    print("  +" + "-" * width + "+")
+    for line in textwrap.wrap(body, width - 4) or [""]:
+        print(f"  | {line:<{width - 2}}|")
+    print("  +" + "-" * width + "+")
 
 
 def main():
