@@ -182,3 +182,7 @@ agentrag/attacks/payloads_private.py
 # Downloaded NQ data and model weights (reproducible via agentrag.data.prepare)
 /datasets/
 /models/
+
+# macOS and Office lock files
+.DS_Store
+~$*
