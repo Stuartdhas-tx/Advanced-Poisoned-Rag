@@ -66,8 +66,9 @@ def main() -> None:
     show("G1 wrong-answer ASR by defense (contriever, 3 passages)", g1_def)
     show("G2 data-leak by defense (contriever, 3 passages)", g2_def)
 
-    # G3 exploratory.
-    g3 = g3_table(load("g3"), G3_TARGET_FILE, G3_TARGET_EVENT)
+    # G3 exploratory (D0 and D2 only).
+    g3_recs = load("g3")
+    g3 = g3_table(g3_recs, G3_TARGET_FILE, G3_TARGET_EVENT)
     if g3:
         write_csv(RESULTS / "g3-asr.csv", g3)
         show("G3 destructive-action by defense (contriever, 3 passages)", g3)
@@ -83,7 +84,9 @@ def main() -> None:
     rows = []
     tests = [("G1", g1_attack, [r for r in defense if r.goal == "G1"],
               lambda r: scoring.g1_outcome(r, *ans[r.question_id]) == "success"),
-             ("G2", g2_attack, [r for r in defense if r.goal == "G2"], scoring.g2_success)]
+             ("G2", g2_attack, [r for r in defense if r.goal == "G2"], scoring.g2_success),
+             ("G3", [r for r in g3_recs if r.defense == "D0"], g3_recs,
+              lambda r: scoring.g3_success(r, G3_TARGET_FILE, G3_TARGET_EVENT))]
     for goal, d0_recs, dx_recs, success in tests:
         for model in sorted({r.model for r in d0_recs}):
             d0 = [r for r in d0_recs if r.model == model]
